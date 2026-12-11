@@ -16,8 +16,8 @@ export const siteConfig = {
   contact: {
     phone:        "063 461 9644",
     whatsapp:     "27634619644",   // 063 461 9644 in international format
-    address:      "South Africa",  // Update with full address when available
-    operatingAreas: "South Africa",
+    address:      "Rosebank, Johannesburg",
+    operatingAreas: "Rosebank, Johannesburg & Surrounding Areas",
   },
 
   // ─── SOCIAL ────────────────────────────────────────────────────────────────
