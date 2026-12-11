@@ -167,9 +167,6 @@ export default function Footer() {
           <p className="font-body text-xs text-ivory/25">
             © {year} TNT Thatching. All rights reserved.
           </p>
-          <p className="font-body text-xs text-ivory/18">
-            Crafted by <span className="text-ivory/30">TrioTech Digital</span>
-          </p>
         </div>
       </div>
     </footer>
