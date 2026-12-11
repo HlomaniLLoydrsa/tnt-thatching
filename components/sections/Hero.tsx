@@ -162,9 +162,18 @@ function useGrassCanvas(canvasRef: React.RefObject<HTMLCanvasElement | null>, re
       c.restore();
     }
 
-    /* ── Main animation loop ── */
+    /* ── Main animation loop — throttled to 30fps on mobile for perf ── */
     let lastSpawn = 0;
+    let lastFrame = 0;
+    const isMobile = window.innerWidth < 768;
+    const targetInterval = isMobile ? 1000 / 30 : 1000 / 60; // 30fps mobile, 60fps desktop
+
     function loop(ts: number) {
+      if (ts - lastFrame < targetInterval) {
+        animRef.current = requestAnimationFrame(loop);
+        return;
+      }
+      lastFrame = ts;
       const dt = Math.min((ts - timeRef.current) / 1000, 0.05);
       timeRef.current = ts;
       const t = ts / 1000;
@@ -298,6 +307,9 @@ export default function Hero() {
 
   useGrassCanvas(canvasRef, ready);
 
+  // Fewer blades on mobile for performance
+  const bladeCount = typeof window !== "undefined" && window.innerWidth < 768 ? 12 : 22;
+
   const scrollToAbout = () =>
     document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
 
@@ -310,7 +322,7 @@ export default function Hero() {
       {/* ── BACKGROUND PHOTOGRAPH — sits under everything ── */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero-installl.png"
+          src="/images/hero-installl.jpg"
           alt="TNT Thatching craftsmen installing a thatched roof"
           fill
           priority
