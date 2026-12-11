@@ -1,0 +1,280 @@
+/* ─── GOOGLE FONTS ─────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS CUSTOM PROPERTIES ─────────────────────────────────────────────────── */
+:root {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+
+  --color-forest: #173d2e;
+  --color-forest-light: #1f5240;
+  --color-ivory: #f5f1e8;
+  --color-ivory-light: #fdfbf7;
+  --color-brown: #806047;
+  --color-sage: #a6b49d;
+  --color-charcoal: #292c27;
+
+  --nav-height: 80px;
+  --section-padding: clamp(4rem, 8vw, 7rem);
+}
+
+/* ─── BASE RESET ────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--color-ivory-light);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── SELECTION ─────────────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest);
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  line-height: 1.75;
+}
+
+/* ─── FOCUS STYLES ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── COMPONENTS ─────────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Section wrapper */
+  .section-padding {
+    @apply px-6 md:px-10 lg:px-16 xl:px-24 2xl:px-32;
+  }
+
+  /* Section title */
+  .section-label {
+    @apply font-body text-xs font-semibold tracking-[0.2em] uppercase text-brown;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-forest text-ivory font-body font-medium text-sm tracking-wide rounded-none 
+           transition-all duration-300 hover:bg-forest-light hover:shadow-medium
+           focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2
+           active:scale-[0.98] select-none;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent text-forest font-body font-medium text-sm tracking-wide 
+           border border-forest rounded-none
+           transition-all duration-300 hover:bg-forest hover:text-ivory hover:shadow-medium
+           focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2
+           active:scale-[0.98] select-none;
+  }
+
+  /* Ghost Button */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-transparent text-ivory font-body font-medium text-sm tracking-wide 
+           border border-ivory/40 rounded-none
+           transition-all duration-300 hover:bg-ivory/10 hover:border-ivory/70
+           active:scale-[0.98] select-none;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white border border-sage/20 shadow-card transition-all duration-500 
+           hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  /* Image reveal overlay */
+  .img-overlay {
+    @apply absolute inset-0 bg-forest/0 transition-all duration-500 group-hover:bg-forest/20;
+  }
+
+  /* Divider line */
+  .divider {
+    @apply w-12 h-[2px] bg-brown;
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay {
+    @apply pointer-events-none absolute inset-0 opacity-[0.03];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ─── UTILITIES ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .writing-mode-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+
+  .clip-diagonal-reverse {
+    clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 100%);
+  }
+}
+
+/* ─── INTRO ANIMATION ───────────────────────────────────────────────────────── */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--color-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.intro-logo-line {
+  overflow: hidden;
+}
+
+/* ─── LIGHTBOX ──────────────────────────────────────────────────────────────── */
+.lightbox-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ─── MASONRY GRID ──────────────────────────────────────────────────────────── */
+.masonry-grid {
+  columns: 2;
+  column-gap: 1rem;
+}
+@media (min-width: 768px) {
+  .masonry-grid {
+    columns: 3;
+    column-gap: 1.5rem;
+  }
+}
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+@media (min-width: 768px) {
+  .masonry-item {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ─── NAV BACKDROP ──────────────────────────────────────────────────────────── */
+.nav-scrolled {
+  background: rgba(245, 241, 232, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 20px rgba(23, 61, 46, 0.08);
+}
+
+/* ─── HERO TEXT ANIMATION ───────────────────────────────────────────────────── */
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* ─── SCROLL INDICATOR ──────────────────────────────────────────────────────── */
+@keyframes scrollDown {
+  0% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(8px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.scroll-indicator-dot {
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+/* ─── HOVER LINE ANIMATION ──────────────────────────────────────────────────── */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ─── ACTIVE NAV LINK ───────────────────────────────────────────────────────── */
+.nav-link-active::after {
+  width: 100% !important;
+}
+
+/* ─── PLACEHOLDER NOTICE ────────────────────────────────────────────────────── */
+.placeholder-notice {
+  @apply inline-block px-2 py-0.5 text-[10px] font-semibold tracking-widest uppercase bg-brown/10 text-brown border border-brown/20 rounded;
+}
+
+/* ─── REDUCED MOTION ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .intro-screen {
+    display: none !important;
+  }
+}
