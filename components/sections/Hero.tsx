@@ -289,6 +289,46 @@ function StatItem({ value, label, delay }: { value: string; label: string; delay
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   FLASHING WORD — "Rooted" cycles through brand colours
+═══════════════════════════════════════════════════════════════════════════ */
+
+const FLASH_COLORS = [
+  "#ffffff",   // white
+  "#6db33f",   // brand green
+  "#A6B49D",   // sage
+  "#d4b896",   // warm straw/gold
+  "#806047",   // earthy brown
+  "#6db33f",   // green again (more time on green)
+];
+
+function FlashingWord({ active }: { active: boolean }) {
+  const [colorIndex, setColorIndex] = useState(0);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!active || prefersReduced) return;
+    // Start cycling after the entrance animation settles
+    const start = setTimeout(() => {
+      const interval = setInterval(() => {
+        setColorIndex((i) => (i + 1) % FLASH_COLORS.length);
+      }, 900);
+      return () => clearInterval(interval);
+    }, 1800);
+    return () => clearTimeout(start);
+  }, [active, prefersReduced]);
+
+  return (
+    <motion.span
+      animate={{ color: FLASH_COLORS[colorIndex] }}
+      transition={{ duration: 0.5, ease: "easeInOut" }}
+      style={{ color: FLASH_COLORS[0] }}
+    >
+      Rooted
+    </motion.span>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    HERO COMPONENT
 ═══════════════════════════════════════════════════════════════════════════ */
 export default function Hero() {
@@ -394,12 +434,13 @@ export default function Hero() {
 
             <div className="overflow-hidden mb-0.5">
               <motion.h1
-                className="font-display text-[34px] sm:text-[42px] md:text-[50px] lg:text-[52px] xl:text-[60px] font-bold text-white leading-[1.08] tracking-[-0.01em]"
+                className="font-display text-[34px] sm:text-[42px] md:text-[50px] lg:text-[52px] xl:text-[60px] font-bold leading-[1.08] tracking-[-0.01em]"
                 initial={{ y: "100%", opacity: 0 }}
                 animate={ready ? { y: 0, opacity: 1 } : {}}
                 transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
-                Rooted in
+                <FlashingWord active={ready} />
+                {" in"}
               </motion.h1>
             </div>
             <div className="overflow-hidden mb-0.5">
